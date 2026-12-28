@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+	<packageId>Makeshiftname.ArchitectCategoryScroll</packageId>
+	<name>可滚动建筑分类栏 (Scrollable Architect Categories)</name>
+	<author>Makeshiftname</author>
+	<modVersion>0.1.0</modVersion>
+	<supportedVersions>
+		<li>1.7</li>
+	</supportedVersions>
+	<modDependencies>
+		<li>
+			<packageId>brrainz.harmony</packageId>
+			<displayName>Harmony</displayName>
+			<steamWorkshopUrl>https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077</steamWorkshopUrl>
+		</li>
+	</modDependencies>
+	<loadAfter>
+		<li>ludeon.rimworld</li>
+		<li>brrainz.harmony</li>
+		<li>Mlie.TabSorting</li>
+	</loadAfter>
+	<description>Scrollable Architect Categories
+
+When the left-hand Architect category list grows beyond one screen after adding many mods, this mod caps the category panel to the available height and adds mouse-wheel and scrollbar scrolling. The building info card and the fixed quick-search bar stay on screen.
+
+- Only the left category list scrolls. The building gizmo grid and the contents of the info card keep their vanilla behavior.
+- When every category already fits on screen, the window is laid out exactly like vanilla and no scrollbar is shown.
+- Targets RimWorld 1.7 only (built and checked against 1.7.5041 rev1065). Requires Harmony.
+- Optional compatibility: Tab-sorting (Mlie.TabSorting) sorting, renaming and Hide Empty Tabs are preserved. Tab-sorting is not required.
+
+可滚动建筑分类栏
+
+添加大量模组后，左侧建筑规划分类栏会超出屏幕并把建筑详情卡顶出画面。本模组在分类超出一屏时限制分类栏高度，并提供鼠标滚轮和可见滚动条，让分类栏、建筑详情卡和固定在底部的搜索栏都保持在屏幕内。
+
+- 只滚动左侧分类栏；中间的建筑图标网格和详情卡内部内容保持原版行为。
+- 分类本来就能在一屏内显示时，窗口布局与原版完全一致，不显示滚动条。
+- 仅支持 RimWorld 1.7（在 1.7.5041 rev1065 上构建与核对），需要 Harmony。
+- 可选兼容 Tab-sorting（Mlie.TabSorting）的排序、重命名和隐藏空分类功能，不强制依赖。
+
+Thanks to Mlie for Tab-sorting, used as a compatibility reference.</description>
+</ModMetaData>

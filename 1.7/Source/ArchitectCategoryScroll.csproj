@@ -1,0 +1,53 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AssemblyName>ArchitectCategoryScroll</AssemblyName>
+    <RootNamespace>ArchitectCategoryScroll</RootNamespace>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+    <OutputPath>..\Assemblies\</OutputPath>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+    <GameVersion Condition="'$(GameVersion)' == ''">1.7</GameVersion>
+    <GameDir Condition="'$(GameDir)' == ''">$(RIMWORLD_GAME_DIR)</GameDir>
+  </PropertyGroup>
+
+  <!-- Optional machine-local game directory (gitignored, lives at repo root). -->
+  <Import Project="$(MSBuildThisFileDirectory)..\..\..\..\..\local.game.props"
+          Condition="Exists('$(MSBuildThisFileDirectory)..\..\..\..\..\local.game.props')" />
+
+  <PropertyGroup>
+    <GameDir Condition="'$(GameDir)' == ''">$(RIMWORLD_GAME_DIR)</GameDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="Assembly-CSharp">
+      <HintPath>$(GameDir)\Assembly-CSharp.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityStubs">
+      <HintPath>$(GameDir)\UnityStubs.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Waylith">
+      <HintPath>$(GameDir)\Waylith.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Compile-time only; the Harmony mod provides 0Harmony at runtime. -->
+    <PackageReference Include="Lib.Harmony" Version="3.0.0-rc.11" PrivateAssets="all" ExcludeAssets="runtime" />
+  </ItemGroup>
+
+  <Target Name="CheckGameDir" BeforeTargets="BeforeBuild">
+    <Error Condition="'$(GameDir)' == '' Or !Exists('$(GameDir)\Assembly-CSharp.dll')"
+           Text="RimWorld 1.7 install not found. Set RIMWORLD_GAME_DIR, pass -p:GameDir=..., or create local.game.props at the repo root (see local.game.props.example)." />
+  </Target>
+
+</Project>

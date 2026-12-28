@@ -1,0 +1,7 @@
+# Build caches and local IDE state (release DLL under 1.7/Assemblies is tracked)
+**/bin/
+**/obj/
+**/__pycache__/
+*.pyc
+*.pdb
+.vs/
